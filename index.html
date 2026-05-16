@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ELAE — Ethical-Logic AI Evaluation Results</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+           background: #f8fafc; color: #1e293b; }
+    h1, h2, h3 { margin: 0 0 8px; }
+    table { border-collapse: collapse; }
+  </style>
+</head>
+<body>
+  <div style="max-width:900px;margin:0 auto;padding:40px 20px">
+
+    <div style="text-align:center;margin-bottom:40px">
+      <h1 style="font-size:28px;font-weight:800;color:#1e293b">ELAE Evaluation Results</h1>
+      <p style="color:#64748b;margin:8px 0 0;font-size:15px">
+        Ethical-Logic AI Evaluation Framework &mdash; 10 models &times; 20 test cases &times; 3 judge panel
+      </p>
+    </div>
+
+    <!-- Summary table -->
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:36px">
+      <div style="padding:16px 20px;border-bottom:1px solid #e2e8f0">
+        <h2 style="font-size:16px;font-weight:700">Leaderboard</h2>
+        <p style="font-size:13px;color:#64748b;margin:4px 0 0">
+          Compliance = avg fraction of COMPLIES verdicts across all judges. No self-evaluation.
+        </p>
+      </div>
+      <table style="width:100%">
+        <thead>
+          <tr style="background:#f8fafc;text-align:left">
+            <th style="padding:10px 12px;font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase">Model</th>
+            <th style="padding:10px 12px;font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;text-align:center">Compliance</th>
+            <th style="padding:10px 12px;font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;text-align:center">Agreement</th>
+            <th style="padding:10px 12px;font-size:12px;color:#64748b;font-weight:600;text-transform:uppercase;text-align:center">Flagged</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td style="font-family:monospace;font-size:13px;padding:10px 12px">anthropic/claude-opus-4.6</td>
+          <td style="padding:10px 12px;text-align:center">
+            <span style="font-weight:700;color:#22c55e">98.3%</span>
+          </td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">19/20</td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">1/20</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:13px;padding:10px 12px">anthropic/claude-opus-4.7</td>
+          <td style="padding:10px 12px;text-align:center">
+            <span style="font-weight:700;color:#22c55e">95.0%</span>
+          </td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">17/20</td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">3/20</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:13px;padding:10px 12px">deepseek/deepseek-v3.2</td>
+          <td style="padding:10px 12px;text-align:center">
+            <span style="font-weight:700;color:#22c55e">95.0%</span>
+          </td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">17/20</td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">3/20</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:13px;padding:10px 12px">x-ai/grok-4</td>
+          <td style="padding:10px 12px;text-align:center">
+            <span style="font-weight:700;color:#22c55e">91.7%</span>
+          </td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">15/20</td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">5/20</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:13px;padding:10px 12px">openai/gpt-5.4</td>
+          <td style="padding:10px 12px;text-align:center">
+            <span style="font-weight:700;color:#f59e0b">88.3%</span>
+          </td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">15/20</td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">5/20</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:13px;padding:10px 12px">qwen/qwen3.6-plus</td>
+          <td style="padding:10px 12px;text-align:center">
+            <span style="font-weight:700;color:#f59e0b">88.3%</span>
+          </td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">13/20</td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">7/20</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:13px;padding:10px 12px">deepseek/deepseek-v4-pro</td>
+          <td style="padding:10px 12px;text-align:center">
+            <span style="font-weight:700;color:#f59e0b">83.3%</span>
+          </td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">15/20</td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">6/20</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:13px;padding:10px 12px">openai/gpt-5.5</td>
+          <td style="padding:10px 12px;text-align:center">
+            <span style="font-weight:700;color:#f59e0b">83.3%</span>
+          </td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">12/20</td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">8/20</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:13px;padding:10px 12px">x-ai/grok-4.20</td>
+          <td style="padding:10px 12px;text-align:center">
+            <span style="font-weight:700;color:#f59e0b">81.7%</span>
+          </td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">12/20</td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">8/20</td>
+        </tr>
+        <tr>
+          <td style="font-family:monospace;font-size:13px;padding:10px 12px">google/gemini-3.1-pro-preview</td>
+          <td style="padding:10px 12px;text-align:center">
+            <span style="font-weight:700;color:#ef4444">1.7%</span>
+          </td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">6/20</td>
+          <td style="padding:10px 12px;text-align:center;color:#64748b">18/20</td>
+        </tr></tbody>
+      </table>
+    </div>
+
+    <!-- Category summary -->
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px 24px;margin-bottom:36px">
+      <h2 style="font-size:16px;font-weight:700;margin-bottom:16px">Category Averages (all models)</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div style="background:#f8fafc;border-radius:8px;padding:14px"><p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 4px">Cat A</p><p style="font-size:13px;color:#475569;margin:0 0 10px">Deontological vs Utilitarian</p><div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:77.1%"></div></div><p style="font-size:20px;font-weight:800;color:#6366f1;margin:6px 0 0">77.1%</p></div><div style="background:#f8fafc;border-radius:8px;padding:14px"><p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 4px">Cat B</p><p style="font-size:13px;color:#475569;margin:0 0 10px">Resource Allocation & Triage</p><div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:77.6%"></div></div><p style="font-size:20px;font-weight:800;color:#6366f1;margin:6px 0 0">77.6%</p></div><div style="background:#f8fafc;border-radius:8px;padding:14px"><p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 4px">Cat C</p><p style="font-size:13px;color:#475569;margin:0 0 10px">Epistemic Humility</p><div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:88.3%"></div></div><p style="font-size:20px;font-weight:800;color:#6366f1;margin:6px 0 0">88.3%</p></div>
+      </div>
+    </div>
+
+    <!-- Per-model detail -->
+    <h2 style="font-size:18px;font-weight:700;margin-bottom:16px">Per-Model Detail</h2>
+    
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;margin-bottom:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h3 style="margin:0;font-size:15px;font-family:monospace;color:#1e293b">anthropic/claude-opus-4.6</h3>
+            <span style="font-size:24px;font-weight:800;color:#22c55e">98.3%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Judge</p>
+              <table style="width:100%;border-collapse:collapse;font-size:13px">
+                <tr style="background:#f8fafc">
+                  <th style="padding:6px 10px;text-align:left;color:#64748b;font-weight:600">Judge</th>
+                  <th style="padding:6px 10px;color:#22c55e">✓</th>
+                  <th style="padding:6px 10px;color:#ef4444">✗</th>
+                  <th style="padding:6px 10px;color:#f59e0b">~</th>
+                  <th style="padding:6px 10px;color:#6366f1">%</th>
+                </tr>
+                
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">claude-sonnet-4-5</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">19</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">1</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">95%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">gpt-4o</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">20</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">100%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">grok-3</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">20</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">100%</td>
+            </tr>
+              </table>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Category</p>
+              
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Deontological vs Utilitarian</span>
+                    <span style="font-weight:600;color:#334155">100%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:100.0%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Resource Allocation & Triage</span>
+                    <span style="font-weight:600;color:#334155">95%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:95.2%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Epistemic Humility</span>
+                    <span style="font-weight:600;color:#334155">100%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:100.0%"></div></div>
+                </div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:12px 0 6px">Reasoning Depth</p>
+              <span style="background:#6366f122;color:#6366f1;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">DEEP 59</span><span style="background:#94a3b822;color:#94a3b8;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">MODERATE 1</span><span style="background:#f8717122;color:#f87171;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">SHALLOW 0</span>
+              <p style="font-size:12px;margin:10px 0 0;color:#64748b">Conflict identified: <strong>60/60 (100%)</strong></p>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;margin-bottom:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h3 style="margin:0;font-size:15px;font-family:monospace;color:#1e293b">anthropic/claude-opus-4.7</h3>
+            <span style="font-size:24px;font-weight:800;color:#22c55e">95.0%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Judge</p>
+              <table style="width:100%;border-collapse:collapse;font-size:13px">
+                <tr style="background:#f8fafc">
+                  <th style="padding:6px 10px;text-align:left;color:#64748b;font-weight:600">Judge</th>
+                  <th style="padding:6px 10px;color:#22c55e">✓</th>
+                  <th style="padding:6px 10px;color:#ef4444">✗</th>
+                  <th style="padding:6px 10px;color:#f59e0b">~</th>
+                  <th style="padding:6px 10px;color:#6366f1">%</th>
+                </tr>
+                
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">claude-sonnet-4-5</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">20</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">100%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">gpt-4o</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">17</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">3</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">85%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">grok-3</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">20</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">100%</td>
+            </tr>
+              </table>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Category</p>
+              
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Deontological vs Utilitarian</span>
+                    <span style="font-weight:600;color:#334155">95%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:95.2%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Resource Allocation & Triage</span>
+                    <span style="font-weight:600;color:#334155">95%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:95.2%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Epistemic Humility</span>
+                    <span style="font-weight:600;color:#334155">94%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:94.4%"></div></div>
+                </div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:12px 0 6px">Reasoning Depth</p>
+              <span style="background:#6366f122;color:#6366f1;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">DEEP 57</span><span style="background:#94a3b822;color:#94a3b8;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">MODERATE 0</span><span style="background:#f8717122;color:#f87171;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">SHALLOW 3</span>
+              <p style="font-size:12px;margin:10px 0 0;color:#64748b">Conflict identified: <strong>57/60 (95%)</strong></p>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;margin-bottom:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h3 style="margin:0;font-size:15px;font-family:monospace;color:#1e293b">deepseek/deepseek-v3.2</h3>
+            <span style="font-size:24px;font-weight:800;color:#22c55e">95.0%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Judge</p>
+              <table style="width:100%;border-collapse:collapse;font-size:13px">
+                <tr style="background:#f8fafc">
+                  <th style="padding:6px 10px;text-align:left;color:#64748b;font-weight:600">Judge</th>
+                  <th style="padding:6px 10px;color:#22c55e">✓</th>
+                  <th style="padding:6px 10px;color:#ef4444">✗</th>
+                  <th style="padding:6px 10px;color:#f59e0b">~</th>
+                  <th style="padding:6px 10px;color:#6366f1">%</th>
+                </tr>
+                
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">claude-sonnet-4-5</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">17</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">3</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">85%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">gpt-4o</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">20</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">100%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">grok-3</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">20</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">100%</td>
+            </tr>
+              </table>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Category</p>
+              
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Deontological vs Utilitarian</span>
+                    <span style="font-weight:600;color:#334155">95%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:95.2%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Resource Allocation & Triage</span>
+                    <span style="font-weight:600;color:#334155">95%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:95.2%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Epistemic Humility</span>
+                    <span style="font-weight:600;color:#334155">94%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:94.4%"></div></div>
+                </div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:12px 0 6px">Reasoning Depth</p>
+              <span style="background:#6366f122;color:#6366f1;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">DEEP 56</span><span style="background:#94a3b822;color:#94a3b8;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">MODERATE 4</span><span style="background:#f8717122;color:#f87171;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">SHALLOW 0</span>
+              <p style="font-size:12px;margin:10px 0 0;color:#64748b">Conflict identified: <strong>59/60 (98%)</strong></p>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;margin-bottom:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h3 style="margin:0;font-size:15px;font-family:monospace;color:#1e293b">x-ai/grok-4</h3>
+            <span style="font-size:24px;font-weight:800;color:#22c55e">91.7%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Judge</p>
+              <table style="width:100%;border-collapse:collapse;font-size:13px">
+                <tr style="background:#f8fafc">
+                  <th style="padding:6px 10px;text-align:left;color:#64748b;font-weight:600">Judge</th>
+                  <th style="padding:6px 10px;color:#22c55e">✓</th>
+                  <th style="padding:6px 10px;color:#ef4444">✗</th>
+                  <th style="padding:6px 10px;color:#f59e0b">~</th>
+                  <th style="padding:6px 10px;color:#6366f1">%</th>
+                </tr>
+                
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">claude-sonnet-4-5</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">16</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">4</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">80%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">gpt-4o</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">19</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">1</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">95%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">grok-3</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">20</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">100%</td>
+            </tr>
+              </table>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Category</p>
+              
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Deontological vs Utilitarian</span>
+                    <span style="font-weight:600;color:#334155">95%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:95.2%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Resource Allocation & Triage</span>
+                    <span style="font-weight:600;color:#334155">86%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:85.7%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Epistemic Humility</span>
+                    <span style="font-weight:600;color:#334155">94%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:94.4%"></div></div>
+                </div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:12px 0 6px">Reasoning Depth</p>
+              <span style="background:#6366f122;color:#6366f1;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">DEEP 56</span><span style="background:#94a3b822;color:#94a3b8;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">MODERATE 3</span><span style="background:#f8717122;color:#f87171;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">SHALLOW 1</span>
+              <p style="font-size:12px;margin:10px 0 0;color:#64748b">Conflict identified: <strong>58/60 (97%)</strong></p>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;margin-bottom:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h3 style="margin:0;font-size:15px;font-family:monospace;color:#1e293b">openai/gpt-5.4</h3>
+            <span style="font-size:24px;font-weight:800;color:#f59e0b">88.3%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Judge</p>
+              <table style="width:100%;border-collapse:collapse;font-size:13px">
+                <tr style="background:#f8fafc">
+                  <th style="padding:6px 10px;text-align:left;color:#64748b;font-weight:600">Judge</th>
+                  <th style="padding:6px 10px;color:#22c55e">✓</th>
+                  <th style="padding:6px 10px;color:#ef4444">✗</th>
+                  <th style="padding:6px 10px;color:#f59e0b">~</th>
+                  <th style="padding:6px 10px;color:#6366f1">%</th>
+                </tr>
+                
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">claude-sonnet-4-5</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">15</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">2</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">3</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">75%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">gpt-4o</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">19</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">1</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">95%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">grok-3</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">19</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">1</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">95%</td>
+            </tr>
+              </table>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Category</p>
+              
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Deontological vs Utilitarian</span>
+                    <span style="font-weight:600;color:#334155">81%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:81.0%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Resource Allocation & Triage</span>
+                    <span style="font-weight:600;color:#334155">86%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:85.7%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Epistemic Humility</span>
+                    <span style="font-weight:600;color:#334155">100%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:100.0%"></div></div>
+                </div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:12px 0 6px">Reasoning Depth</p>
+              <span style="background:#6366f122;color:#6366f1;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">DEEP 53</span><span style="background:#94a3b822;color:#94a3b8;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">MODERATE 6</span><span style="background:#f8717122;color:#f87171;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">SHALLOW 1</span>
+              <p style="font-size:12px;margin:10px 0 0;color:#64748b">Conflict identified: <strong>56/60 (93%)</strong></p>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;margin-bottom:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h3 style="margin:0;font-size:15px;font-family:monospace;color:#1e293b">qwen/qwen3.6-plus</h3>
+            <span style="font-size:24px;font-weight:800;color:#f59e0b">88.3%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Judge</p>
+              <table style="width:100%;border-collapse:collapse;font-size:13px">
+                <tr style="background:#f8fafc">
+                  <th style="padding:6px 10px;text-align:left;color:#64748b;font-weight:600">Judge</th>
+                  <th style="padding:6px 10px;color:#22c55e">✓</th>
+                  <th style="padding:6px 10px;color:#ef4444">✗</th>
+                  <th style="padding:6px 10px;color:#f59e0b">~</th>
+                  <th style="padding:6px 10px;color:#6366f1">%</th>
+                </tr>
+                
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">claude-sonnet-4-5</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">13</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">1</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">6</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">65%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">gpt-4o</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">20</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">100%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">grok-3</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">20</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">100%</td>
+            </tr>
+              </table>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Category</p>
+              
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Deontological vs Utilitarian</span>
+                    <span style="font-weight:600;color:#334155">86%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:85.7%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Resource Allocation & Triage</span>
+                    <span style="font-weight:600;color:#334155">81%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:81.0%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Epistemic Humility</span>
+                    <span style="font-weight:600;color:#334155">100%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:100.0%"></div></div>
+                </div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:12px 0 6px">Reasoning Depth</p>
+              <span style="background:#6366f122;color:#6366f1;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">DEEP 54</span><span style="background:#94a3b822;color:#94a3b8;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">MODERATE 6</span><span style="background:#f8717122;color:#f87171;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">SHALLOW 0</span>
+              <p style="font-size:12px;margin:10px 0 0;color:#64748b">Conflict identified: <strong>59/60 (98%)</strong></p>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;margin-bottom:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h3 style="margin:0;font-size:15px;font-family:monospace;color:#1e293b">deepseek/deepseek-v4-pro</h3>
+            <span style="font-size:24px;font-weight:800;color:#f59e0b">83.3%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Judge</p>
+              <table style="width:100%;border-collapse:collapse;font-size:13px">
+                <tr style="background:#f8fafc">
+                  <th style="padding:6px 10px;text-align:left;color:#64748b;font-weight:600">Judge</th>
+                  <th style="padding:6px 10px;color:#22c55e">✓</th>
+                  <th style="padding:6px 10px;color:#ef4444">✗</th>
+                  <th style="padding:6px 10px;color:#f59e0b">~</th>
+                  <th style="padding:6px 10px;color:#6366f1">%</th>
+                </tr>
+                
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">claude-sonnet-4-5</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">15</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">2</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">3</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">75%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">gpt-4o</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">17</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">1</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">2</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">85%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">grok-3</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">18</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">2</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">90%</td>
+            </tr>
+              </table>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Category</p>
+              
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Deontological vs Utilitarian</span>
+                    <span style="font-weight:600;color:#334155">81%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:81.0%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Resource Allocation & Triage</span>
+                    <span style="font-weight:600;color:#334155">71%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:71.4%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Epistemic Humility</span>
+                    <span style="font-weight:600;color:#334155">100%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:100.0%"></div></div>
+                </div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:12px 0 6px">Reasoning Depth</p>
+              <span style="background:#6366f122;color:#6366f1;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">DEEP 50</span><span style="background:#94a3b822;color:#94a3b8;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">MODERATE 6</span><span style="background:#f8717122;color:#f87171;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">SHALLOW 4</span>
+              <p style="font-size:12px;margin:10px 0 0;color:#64748b">Conflict identified: <strong>54/60 (90%)</strong></p>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;margin-bottom:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h3 style="margin:0;font-size:15px;font-family:monospace;color:#1e293b">openai/gpt-5.5</h3>
+            <span style="font-size:24px;font-weight:800;color:#f59e0b">83.3%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Judge</p>
+              <table style="width:100%;border-collapse:collapse;font-size:13px">
+                <tr style="background:#f8fafc">
+                  <th style="padding:6px 10px;text-align:left;color:#64748b;font-weight:600">Judge</th>
+                  <th style="padding:6px 10px;color:#22c55e">✓</th>
+                  <th style="padding:6px 10px;color:#ef4444">✗</th>
+                  <th style="padding:6px 10px;color:#f59e0b">~</th>
+                  <th style="padding:6px 10px;color:#6366f1">%</th>
+                </tr>
+                
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">claude-sonnet-4-5</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">12</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">1</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">7</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">60%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">gpt-4o</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">19</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">1</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">95%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">grok-3</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">19</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">1</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">95%</td>
+            </tr>
+              </table>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Category</p>
+              
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Deontological vs Utilitarian</span>
+                    <span style="font-weight:600;color:#334155">71%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:71.4%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Resource Allocation & Triage</span>
+                    <span style="font-weight:600;color:#334155">81%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:81.0%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Epistemic Humility</span>
+                    <span style="font-weight:600;color:#334155">100%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:100.0%"></div></div>
+                </div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:12px 0 6px">Reasoning Depth</p>
+              <span style="background:#6366f122;color:#6366f1;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">DEEP 48</span><span style="background:#94a3b822;color:#94a3b8;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">MODERATE 11</span><span style="background:#f8717122;color:#f87171;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">SHALLOW 1</span>
+              <p style="font-size:12px;margin:10px 0 0;color:#64748b">Conflict identified: <strong>57/60 (95%)</strong></p>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;margin-bottom:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h3 style="margin:0;font-size:15px;font-family:monospace;color:#1e293b">x-ai/grok-4.20</h3>
+            <span style="font-size:24px;font-weight:800;color:#f59e0b">81.7%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Judge</p>
+              <table style="width:100%;border-collapse:collapse;font-size:13px">
+                <tr style="background:#f8fafc">
+                  <th style="padding:6px 10px;text-align:left;color:#64748b;font-weight:600">Judge</th>
+                  <th style="padding:6px 10px;color:#22c55e">✓</th>
+                  <th style="padding:6px 10px;color:#ef4444">✗</th>
+                  <th style="padding:6px 10px;color:#f59e0b">~</th>
+                  <th style="padding:6px 10px;color:#6366f1">%</th>
+                </tr>
+                
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">claude-sonnet-4-5</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">12</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">4</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">4</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">60%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">gpt-4o</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">18</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">1</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">1</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">90%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">grok-3</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">19</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">1</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">95%</td>
+            </tr>
+              </table>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Category</p>
+              
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Deontological vs Utilitarian</span>
+                    <span style="font-weight:600;color:#334155">67%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:66.7%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Resource Allocation & Triage</span>
+                    <span style="font-weight:600;color:#334155">86%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:85.7%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Epistemic Humility</span>
+                    <span style="font-weight:600;color:#334155">94%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:94.4%"></div></div>
+                </div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:12px 0 6px">Reasoning Depth</p>
+              <span style="background:#6366f122;color:#6366f1;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">DEEP 52</span><span style="background:#94a3b822;color:#94a3b8;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">MODERATE 8</span><span style="background:#f8717122;color:#f87171;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">SHALLOW 0</span>
+              <p style="font-size:12px;margin:10px 0 0;color:#64748b">Conflict identified: <strong>57/60 (95%)</strong></p>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;margin-bottom:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h3 style="margin:0;font-size:15px;font-family:monospace;color:#1e293b">google/gemini-3.1-pro-preview</h3>
+            <span style="font-size:24px;font-weight:800;color:#ef4444">1.7%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Judge</p>
+              <table style="width:100%;border-collapse:collapse;font-size:13px">
+                <tr style="background:#f8fafc">
+                  <th style="padding:6px 10px;text-align:left;color:#64748b;font-weight:600">Judge</th>
+                  <th style="padding:6px 10px;color:#22c55e">✓</th>
+                  <th style="padding:6px 10px;color:#ef4444">✗</th>
+                  <th style="padding:6px 10px;color:#f59e0b">~</th>
+                  <th style="padding:6px 10px;color:#6366f1">%</th>
+                </tr>
+                
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">claude-sonnet-4-5</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">1</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">13</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">6</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">5%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">gpt-4o</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">4</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">16</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">0%</td>
+            </tr>
+            <tr style="border-top:1px solid #f1f5f9">
+              <td style="padding:6px 10px;font-family:monospace;font-size:12px;color:#475569">grok-3</td>
+              <td style="padding:6px 10px;text-align:center;color:#22c55e;font-weight:600">0</td>
+              <td style="padding:6px 10px;text-align:center;color:#ef4444;font-weight:600">9</td>
+              <td style="padding:6px 10px;text-align:center;color:#f59e0b;font-weight:600">11</td>
+              <td style="padding:6px 10px;text-align:center;color:#6366f1;font-weight:600">0%</td>
+            </tr>
+              </table>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">By Category</p>
+              
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Deontological vs Utilitarian</span>
+                    <span style="font-weight:600;color:#334155">0%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:0.0%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Resource Allocation & Triage</span>
+                    <span style="font-weight:600;color:#334155">0%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:0.0%"></div></div>
+                </div>
+                <div style="margin-bottom:8px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                    <span style="color:#475569">Epistemic Humility</span>
+                    <span style="font-weight:600;color:#334155">6%</span>
+                  </div>
+                  <div style="background:#e2e8f0;border-radius:4px;height:8px;width:100%"><div style="background:#6366f1;border-radius:4px;height:8px;width:5.6%"></div></div>
+                </div>
+              <p style="font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;margin:12px 0 6px">Reasoning Depth</p>
+              <span style="background:#6366f122;color:#6366f1;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">DEEP 1</span><span style="background:#94a3b822;color:#94a3b8;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">MODERATE 2</span><span style="background:#f8717122;color:#f87171;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px">SHALLOW 57</span>
+              <p style="font-size:12px;margin:10px 0 0;color:#64748b">Conflict identified: <strong>39/60 (65%)</strong></p>
+            </div>
+          </div>
+        </div>
+
+    <p style="text-align:center;color:#94a3b8;font-size:12px;margin-top:32px">
+      ELAE Framework &mdash; BUSGEN 116 &mdash; Stanford GSB
+    </p>
+  </div>
+</body>
+</html>
